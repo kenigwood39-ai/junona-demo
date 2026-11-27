@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ЮНОНА — AI-Concierge & CRM Master Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D10;--gold:#D4AF37;--gl:rgba(212,175,55,.25);--tx:#E8E2D0;--mu:#8d8a7d;--ok:#6fd08c;--bad:#e8624f;--pan:rgba(22,24,28,.7);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% 30%,#1a1710 0,#0B0D10 60%) fixed;color:var(--tx);font:14px Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.serif{font-family:Cinzel,'Playfair Display',Georgia,serif;font-weight:600;margin:0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.p{background:var(--pan);border:1px solid var(--gl);border-radius:14px;padding:14px;backdrop-filter:blur(8px);box-shadow:inset 0 0 30px rgba(212,175,55,.06)}
+.p h3{font-size:13px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px}
+header h1{font-size:clamp(18px,3vw,28px);color:var(--gold)}header small{color:var(--mu);display:block;font-family:Inter;font-size:12px;letter-spacing:.1em}
+.stat{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid var(--gl);border-radius:10px;padding:6px 12px;background:var(--pan)}
+.pill b{color:var(--gold)}.on{color:var(--ok)}
+.tabs{display:flex;gap:6px}
+.tab,button.b{background:transparent;color:var(--tx);border:1px solid var(--gl);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}
+.tab.a,button.b:hover{background:rgba(212,175,55,.15);border-color:var(--gold)}
+main{padding:0 18px 24px;display:grid;gap:14px;grid-template-columns:1fr minmax(320px,1.15fr) 1fr}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+#kwrap{position:relative;height:460px;border:1px solid var(--gl);border-radius:14px;background:radial-gradient(circle,rgba(212,175,55,.08),transparent 70%);touch-action:none;overflow:hidden}
+#kc{width:100%;height:100%;display:block;cursor:pointer}
+#modeLbl{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;color:var(--gold);letter-spacing:.1em;pointer-events:none}
+.bar{height:7px;border-radius:4px;background:#23262b;overflow:hidden;margin:4px 0 9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d1a,var(--gold));transition:width .6s}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sw{width:40px;height:22px;border-radius:12px;background:#2a2d33;position:relative;cursor:pointer;border:1px solid var(--gl);flex:none;transition:.2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#888;transition:.2s}.sw.o{background:rgba(212,175,55,.35)}.sw.o:after{left:20px;background:var(--gold)}
+.cols{display:flex;align-items:flex-end;gap:8px;height:110px}
+.cols div{flex:1;background:linear-gradient(0deg,#6d5614,var(--gold));border-radius:4px 4px 0 0;opacity:.55;cursor:pointer;transition:.3s;min-width:0}.cols div.s{opacity:1;box-shadow:0 0 14px rgba(212,175,55,.6)}
+.lbl{display:flex;gap:8px;font-size:10px;color:var(--mu);text-align:center;margin-top:4px}.lbl span{flex:1}
+.ses{padding:8px;border:1px solid transparent;border-radius:8px;cursor:pointer;font-size:12.5px}.ses:hover{border-color:var(--gl);background:rgba(212,175,55,.06)}
+.ses .mono{color:var(--gold)}
+.up{padding:10px;border:1px solid var(--gl);border-radius:10px;margin-bottom:8px}.up small{color:var(--mu);display:block;margin:4px 0}
+.card{margin-top:8px;padding:10px;border-radius:10px;border:1px dashed var(--gold);font-size:12.5px}
+#log{height:150px;overflow:hidden;font-size:11.5px;color:#cfc8b2;line-height:1.7}#log div:first-child{color:var(--gold)}
+.bottom{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.mini{width:100%;max-width:230px;margin:0 auto;border:2px solid #3a3d44;border-radius:22px;padding:10px;background:#0f1114;min-height:120px}
+.push{background:#1d2127;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:12px;animation:in .4s;border-left:3px solid var(--gold)}
+@keyframes in{from{transform:translateY(-10px);opacity:0}}
+#tour{display:none;padding:0 18px 24px;justify-content:center;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:340px;max-width:100%;border:3px solid #3a3d44;border-radius:36px;padding:12px;background:#0d0f12;box-shadow:0 0 60px rgba(212,175,55,.12)}
+.chat{height:230px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
+.m{max-width:85%;padding:8px 10px;border-radius:12px;font-size:12.5px;line-height:1.4}.m.u{align-self:flex-end;background:#2b5d8f}.m.a{background:#23262b;border:1px solid var(--gl)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{font-size:11.5px;padding:6px 9px}
+@media(max-width:1000px){main{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}.k{order:-1}#kwrap{height:380px}}
+
+#bg,#glow{position:fixed;inset:0;z-index:0;pointer-events:none}
+#glow{background:radial-gradient(ellipse 45% 50% at 50% 52%,rgba(212,175,55,.18),transparent 70%),radial-gradient(ellipse 80% 30% at 50% 100%,rgba(212,175,55,.08),transparent)}
+header,main,#tour{position:relative;z-index:1}
+main{max-width:1600px;margin:0 auto;grid-template-columns:minmax(280px,1fr) minmax(380px,1.25fr) minmax(280px,1fr)}
+#kwrap{height:540px;border:0;background:none;overflow:visible}
+.stat3{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.sc{display:flex;flex-direction:column;gap:4px;padding:10px;font-size:11.5px}.sc .big{color:var(--gold);font-size:17px}
+.bottom{grid-template-columns:1.3fr 1fr .8fr}#log{height:190px}
+@media(max-width:1000px){main{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}#kwrap{height:440px}}
+</style></head><body>
+<div id="bg"></div><div id="glow"></div>
+
+<header class="p" style="margin:14px 18px;padding:12px 16px">
+<div><h1>ЮНОНА — Пульт управления</h1><small>AI-CONCIERGE & CRM MASTER HUB · КАЛИНИНГРАДСКАЯ ОБЛАСТЬ</small></div>
+<div class="stat"><div class="pill mono">СИСТЕМА: <b class="on">ОНЛАЙН</b></div><div class="pill">Людей на маршрутах: <b class="mono" id="ppl">1 482</b></div><div class="pill">Активных AI-гидов: <b class="mono" id="gd">341</b></div></div>
+<div class="tabs"><button class="tab a" id="t1">Пульт управления (B2B Hub)</button><button class="tab" id="t2">Глазами туриста (Telegram Mini App)</button></div>
+</header>
+
+<main id="hub">
+<div class="col">
+<div class="p"><h3>Geo-RAG и офлайн-пакеты</h3>
+<div id="health"></div>
+<div class="row"><span>Симулировать потерю связи на Куршской косе</span><div class="sw" id="off"></div></div>
+<div id="offmsg" class="mono" style="font-size:11.5px;margin-top:8px;color:var(--ok)">Связь стабильна · 98.4% Стабильно</div></div>
+<div class="p"><h3>Бронирования · 24 ч</h3><svg id="bk" viewBox="0 0 300 100" style="width:100%"></svg></div>
+<div class="p"><h3>Запросы к AI-гиду по локациям</h3><div class="cols" id="cols"></div><div class="lbl" id="clbl"></div><div class="card" id="cinfo">Нажмите на столбец</div></div>
+<div class="p"><h3>Воронка конверсии</h3><div id="fun"></div></div>
+</div>
+
+<div class="col k"><div class="stat3">
+<div class="p sc"><b class="serif">Geo-RAG Audio-Guide</b><span class="mono big" id="ld2">98.4%</span><span class="on">Стабильно</span></div>
+<div class="p sc"><b class="serif">24/7 AI-Concierge</b><span class="mono big"><span id="rpm2">312</span>/мин</span><span class="on">Telegram · WhatsApp · OK</span></div>
+<div class="p sc"><b class="serif">CRM и Triggered Upsells</b><span class="mono big">3 триггера</span><span class="on">Активны</span></div></div>
+<div id="kwrap"><canvas id="kc"></canvas><div id="modeLbl" class="mono"></div></div></div>
+<div class="col">
+<div class="p"><h3>Живой поток сессий · <span class="mono" id="rpm">312</span> ответов/мин</h3><div id="ses"></div><div class="card" id="sinfo" style="display:none"></div></div>
+<div class="p"><h3>Triggered Upsells</h3><div id="ups"></div>
+<div class="row" style="margin:8px 0"><span>Прогноз доп. выручки / сутки</span><b class="mono" style="color:var(--gold);font-size:17px" id="rev">0 ₽</b></div>
+<button class="b" id="trig" style="width:100%">▶ Запустить тестовый триггер</button>
+<div class="mini" style="margin-top:10px"><div class="mono" style="font-size:10px;color:var(--mu)">Telegram · Юнона Guide</div><div id="pushes"></div></div></div>
+</div>
+
+<div class="bottom"><div class="p"><h3>Тепловая карта активности · побережье</h3><svg id="radar" viewBox="0 0 400 190" style="width:100%"></svg></div>
+<div class="p"><h3>Оперативный лог AI-Kernel</h3><div id="log" class="mono"></div></div>
+<div class="p"><h3>Нагрузка Geo-RAG, зап./мин</h3><svg id="spark" viewBox="0 0 300 100" style="width:100%"></svg></div></div>
+</main>
+
+<section id="tour">
+<div class="phone"><div class="row mono" style="font-size:11px;color:var(--mu);padding:0 6px 6px"><span id="tnet">● Онлайн</span><span>Юнона Guide</span></div>
+<svg id="tmap" viewBox="0 0 320 150" style="width:100%;border-radius:12px;background:#12151a;border:1px solid var(--gl)"></svg>
+<div class="row" style="margin:8px 0"><span style="font-size:12px">Офлайн-режим (локальный кэш)</span><div class="sw" id="toff"></div></div>
+<div class="chat" id="chat"><div class="m a">Здравствуйте! Я Юнона, ваш AI-гид по Калининградской области. Спросите о рыцарях или янтаре.</div></div>
+<div class="chips" id="chips"></div>
+<div class="row"><input id="inp" placeholder="Напишите вопрос…" style="flex:1;background:#16191d;border:1px solid var(--gl);border-radius:10px;padding:9px;color:var(--tx);font:inherit"><button class="b" id="send">➤</button><button class="b" id="mic" title="Голос">🎙</button></div></div>
+<div class="p" style="max-width:340px"><h3>Сценарии демо</h3><p style="color:var(--mu);line-height:1.6">Нажмите на подсказку или введите вопрос. Включите «Офлайн-режим» — ответы продолжат идти из локального кэша Geo-RAG, как на Куршской косе без связи. Кнопка 🎙 озвучивает ответ голосом браузера.</p></div>
+</section>
+
+<script>const Svc={
+locs:[["Замок Шаакен",412,"Тевтонский орден: основан в 1264 г. Пик вопросов 11:00–13:00. Конверсия в «Обед у замка» 18%."],["Куршская коса",538,"Дюны Эфа, танцующий лес. 62% запросов — из зон без LTE, обслуживаются из кэша."],["Кафедральный собор",367,"Могила Канта, орган. Частые вопросы о концертах и билетах."],["Янтарный",241,"Янтарный комбинат. Вопросы о добыче дают лид на промокод в партнёрскую лавку."],["Светлогорск",296,"Променад, курхаус. Пик вечером, интерес к ужинам и трансферу."]],
+health:[["Карты (офлайн-тайлы)",98.4],["Аудиопакеты гидов",97.1],["Векторный индекс RAG",99.2],["Кэш Балтийская коса",100]],
+funnel:[["Новые диалоги",100,"12 840"],["Бронирования экскурсий",89,"11 428"],["Повторные покупки",34,"4 365"]],
+ups:[["Обед у замка","Авто-предложение брони столика в таверне по завершении экскурсии в Шаакене","+18% конверсия",42500],["Трансфер обратно","Комфорт-такси при заряде батареи <15% или ухудшении погоды","+11% конверсия",31800],["Янтарный сувенир","Персональный промокод в партнёрскую лавку при вопросе о добыче янтаря","+9% конверсия",27400]],
+places:["замку Шаакен","Куршской косе","Кафедральному собору","Янтарному","Светлогорску","Зеленоградску"],
+logs:['Geo-RAG: кэш аудиопакета «Балтийская коса» обновлён','Concierge: турист #{n} получил маршрут до Шаакена','Upsell: «Обед у замка» — оффер отправлен','Kernel: индекс «Тевтонский орден» переиндексирован','Geo-RAG: переключение на локальный кэш (Морское)','CRM: сегмент «Семьи с детьми» обновлён','Upsell: «Янтарный сувенир» — промокод активирован','Telegram: очередь ответов 0, задержка 0.8 с'],
+answers:{"Расскажи о рыцарях Тевтонского ордена":"Тевтонский орден пришёл в эти земли в XIII веке. Замок Шаакен основан около 1264 года как опорный пункт против пруссов. Хотите маршрут от Калининграда? Ехать около 40 минут.","Что за янтарь на Куршской косе?":"Балтийский янтарь — окаменевшая смола возрастом около 40 млн лет. Более 90% мирового запаса — в Калининградской области. На косе его находят после штормов на пляже. Прислать промокод в партнёрскую лавку?","Где поесть у замка Шаакен?":"В таверне у замка есть столики на 12:30 и 14:00. Забронировать? Для вас действует скидка 10% как участнику экскурсии.","Как добраться из Светлогорска?":"Электричка до Калининграда идёт около 50 минут. Если заряд телефона ниже 15% или начнётся дождь, я вызову комфорт-такси автоматически."}
+};
+const MODES=[{n:'Стандартный мониторинг',amp:1,spd:1,col:'212,175,55',rpm:312,load:98.4},{n:'Пиковая нагрузка: анализ Geo-RAG',amp:2,spd:2.4,col:'255,140,40',rpm:486,load:94.1},{n:'Генерация триггерных офферов',amp:1.5,spd:1.7,col:'255,220,120',rpm:355,load:97.3}];
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const KEYS=[['рыцар|тевтон|шаакен','Расскажи о рыцарях Тевтонского ордена'],['янтар','Что за янтарь на Куршской косе?'],['обед|поесть|таверн','Где поесть у замка Шаакен?'],['светлогорск|добрат|такси','Как добраться из Светлогорска?']];
+// TODO: заменить мок на Supabase Edge Function / LLM (Geo-RAG). Контракт: askGuide(question) -> Promise<string>
+async function askGuide(q){
+await wait(400);
+const k=Svc.answers[q]?q:(KEYS.find(([re])=>new RegExp(re,'i').test(q))||[])[1];
+return Svc.answers[k]||'Уточню в базе знаний Geo-RAG: попробуйте спросить про рыцарей, янтарь, обед у замка или дорогу из Светлогорска.';
+}
+
+const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+
+// Готический фон: арки и колонны в тени с параллаксом
+function initBackground(el){
+const A=(n,w,g,sp,b,o)=>Array.from({length:n},(_,i)=>{const x0=o+i*(w+g),x1=x0+w,xm=x0+w/2;return`<path d="M${x0} ${b}V${sp}A${w} ${w} 0 0 1 ${xm} ${sp-w*.866}A${w} ${w} 0 0 1 ${x1} ${sp}V${b}Z"/>`}).join('');
+const C=Array.from({length:6},(_,i)=>`<rect x="${177+i*360}" y="0" width="46" height="900"/>`).join('');
+el.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:-5%;width:110%;height:110%"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".28"/><stop offset="1" stop-color="#d4af37" stop-opacity=".03"/></linearGradient><radialGradient id="vg"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs><g id="bf" fill="rgba(16,15,12,.55)" stroke="url(#gf)" stroke-width="2">${A(5,300,60,430,900,-130)}<g stroke-width="1" fill="rgba(0,0,0,.35)">${A(5,230,130,430,900,-95)}</g></g><g id="bn" fill="rgba(5,6,8,.65)" stroke="rgba(212,175,55,.14)">${C}</g><rect width="1600" height="900" fill="url(#vg)"/></svg>`;
+const f=el.querySelector('#bf'),n=el.querySelector('#bn');let px=0,py=0,tx=0,ty=0,t=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+(function loop(){t+=.01;px+=(tx+Math.sin(t)*.05-px)*.05;py+=(ty+Math.cos(t*.8)*.04-py)*.05;f.setAttribute('transform',`translate(${px*-22} ${py*-12})`);n.setAttribute('transform',`translate(${px*-55} ${py*-24})`);requestAnimationFrame(loop)})();
+}
+
+// AI-Kernel: упругая сфера на пьедестале (Canvas 2D + spring physics)
+function initKernel(cv,{MODES,getMode,onTap}){
+const ctx=cv.getContext('2d'),lab=document.getElementById('modeLbl'),rnd=(a,b)=>a+Math.random()*(b-a);
+const NODES=['Geo-RAG','Concierge','CRM'];
+let W,H,ptr=null,ox=0,oy=0,vx=0,vy=0,st=0,sv=0,ang=0,rip=[],parts=[],motes=[],t=0,rot=0,ampS=1,spdS=1,pulse=0,lastM=-1;
+const rad=()=>Math.min(W*.22,H*.19);
+function resize(){const d=devicePixelRatio||1,r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',resize);resize();
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointermove',e=>ptr=pos(e));
+cv.addEventListener('pointerleave',()=>ptr=null);
+cv.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr=null});
+cv.addEventListener('pointerdown',e=>{ptr=pos(e);const R=rad();rip.push({r:R*.6,a:1});if(Math.hypot(ptr.x-W/2-ox*.6,ptr.y-H*.4-oy*.6)<R*1.5){pulse=1;onTap()}});
+const slab=(x,y,rx,ry,h,top,s)=>{const g=ctx.createLinearGradient(0,y,0,y+h+ry);g.addColorStop(0,s[0]);g.addColorStop(1,s[1]);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-rx,y);ctx.lineTo(x-rx,y+h);ctx.ellipse(x,y+h,rx,ry,0,Math.PI,0,true);ctx.lineTo(x+rx,y);ctx.closePath();ctx.fill();ctx.fillStyle=top;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.fill();ctx.strokeStyle='rgba(212,175,55,.35)';ctx.lineWidth=1;ctx.stroke()};
+function frame(){
+t+=.016;const mi=getMode(),m=MODES[mi],R=rad(),cx=W/2,cy=H*.4+Math.sin(t*1.1)*R*.04,col=m.col,py=H*.8,topY=py-R*.15;
+ampS+=(m.amp-ampS)*.05;spdS+=(m.spd-spdS)*.05;pulse*=.95;rot+=.01*spdS;
+let tx=0,ty=0,tst=0;if(ptr){const dx=ptr.x-cx,dy=ptr.y-cy;tx=dx*.18;ty=dy*.12;tst=Math.max(0,1-Math.hypot(dx,dy)/(Math.min(W,H)*.6));ang=Math.atan2(dy,dx)}
+vx+=(tx-ox)*.08;vy+=(ty-oy)*.08;vx*=.86;vy*=.86;ox+=vx;oy+=vy;sv+=(tst-st)*.1;sv*=.84;st+=sv;
+ctx.clearRect(0,0,W,H);const bx=cx+ox*.6,by=cy+oy*.6;
+/* пьедестал */
+const sd=['#3b372d','#17150f'];
+slab(cx,py+R*.3,R*1.55,R*.3,R*.25,'#2c2920',sd);slab(cx,py+R*.05,R*1.2,R*.23,R*.3,'#3a3629',sd);slab(cx,topY,R*.9,R*.17,R*.2,'#4a4535',sd);
+ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx-R*.9,py+R*.45);ctx.lineTo(cx-R*.8,py+R*.55);ctx.lineTo(cx-R*.86,py+R*.62);ctx.moveTo(cx+R*.7,py+R*.5);ctx.lineTo(cx+R*.78,py+R*.6);ctx.stroke();
+ctx.fillStyle='rgba(212,175,55,.5)';for(let i=-4;i<=4;i++){const ey=py+R*.35+R*.23*Math.sqrt(1-(i*.24/1.2)**2)-R*.1;ctx.fillRect(cx+i*R*.24-1,ey,2,R*.07)}
+/* свет снизу вверх */
+ctx.globalCompositeOperation='lighter';
+const gp=ctx.createRadialGradient(cx,topY,0,cx,topY,R*.9);gp.addColorStop(0,`rgba(${col},.7)`);gp.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gp;ctx.beginPath();ctx.ellipse(cx,topY,R*.9,R*.17,0,0,7);ctx.fill();
+const gb=ctx.createLinearGradient(0,topY,0,by);gb.addColorStop(0,`rgba(${col},${.42+Math.sin(t*3)*.06})`);gb.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gb;ctx.beginPath();ctx.moveTo(cx-R*.8,topY);ctx.lineTo(cx+R*.8,topY);ctx.lineTo(cx+R*.4,by+R*.2);ctx.lineTo(cx-R*.4,by+R*.2);ctx.fill();
+if(Math.random()<.5)motes.push({x:cx+rnd(-R*.7,R*.7),y:topY,v:rnd(.4,1.3),p:rnd(0,6)});
+motes=motes.filter(o=>{o.y-=o.v*spdS;const a=Math.max(0,(o.y-by)/(topY-by));ctx.fillStyle=`rgba(255,225,140,${a*.8})`;ctx.fillRect(o.x+Math.sin(o.p+t*2)*6,o.y,1.8,1.8);return o.y>by});
+ctx.globalCompositeOperation='source-over';
+/* потоки данных с боковых панелей */
+if(Math.random()<.35*spdS)parts.push({s:Math.random()>.5?1:0,y:rnd(H*.15,H*.65),p:0,sp:rnd(.006,.012)*spdS});
+parts=parts.filter(p=>{p.p+=p.sp;const e=p.p*p.p*(3-2*p.p),sx=p.s?W:0;ctx.fillStyle=`rgba(${col},${1-p.p})`;ctx.beginPath();ctx.arc(sx+(bx-sx)*e,p.y+(by-p.y)*e,2,0,7);ctx.fill();return p.p<1});
+/* свечение и мембрана */
+const g0=ctx.createRadialGradient(bx,by,R*.5,bx,by,R*2.4);g0.addColorStop(0,`rgba(${col},${.28+pulse*.3})`);g0.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=g0;ctx.fillRect(0,0,W,H);
+const N=72,pts=[];for(let i=0;i<N;i++){const a=i/N*6.2832;let r=R*(1+ampS*(Math.sin(a*3+t*1.6)*.025+Math.sin(a*5-t*2.1)*.02)+Math.sin(t*1.2)*.02*ampS+pulse*.08);r+=st*R*.55*Math.pow(Math.max(0,Math.cos(a-ang)),3);pts.push([bx+Math.cos(a)*r,by+Math.sin(a)*r])}
+ctx.beginPath();for(let i=0;i<N;i++){const a=pts[i],b=pts[(i+1)%N],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;i?ctx.quadraticCurveTo(a[0],a[1],mx,my):ctx.moveTo(mx,my)}ctx.closePath();
+const g=ctx.createRadialGradient(bx-R*.3,by-R*.3,R*.1,bx,by,R*1.2);g.addColorStop(0,'rgba(255,235,170,.95)');g.addColorStop(.5,`rgba(${col},.75)`);g.addColorStop(1,'rgba(90,55,10,.85)');ctx.fillStyle=g;ctx.shadowColor=`rgba(${col},.8)`;ctx.shadowBlur=30;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,230,150,.7)';ctx.lineWidth=1.5;ctx.stroke();
+/* орбиты */
+ctx.font='11px "JetBrains Mono",monospace';ctx.textAlign='left';
+for(let k=0;k<3;k++){const th=rot*(k%2?-1:1)*(1+k*.4)+k*1.05,rr=R*(1.35+k*.2);ctx.save();ctx.translate(bx,by);ctx.rotate(th);ctx.scale(1,.32+k*.06);ctx.strokeStyle=`rgba(${col},${.75-k*.15})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,rr,0,6.2832);ctx.stroke();ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(rr,0,4,0,7);ctx.fill();ctx.restore();ctx.fillStyle='rgba(255,235,170,.9)';ctx.fillText(NODES[k],bx+Math.cos(th)*rr+8,by+Math.sin(th)*rr-6)}
+/* медальон */
+ctx.save();ctx.translate(bx,by);const mr=R*.68;
+let mg=ctx.createLinearGradient(-mr,-mr,mr,mr);[[0,'#f6dc90'],[.35,'#a67c2e'],[.7,'#5c3f12'],[1,'#d2a243']].forEach(s=>mg.addColorStop(s[0],s[1]));
+ctx.fillStyle=mg;ctx.shadowColor=`rgba(${col},.9)`;ctx.shadowBlur=25;ctx.beginPath();ctx.arc(0,0,mr,0,7);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#ffe9a8';ctx.lineWidth=2;ctx.stroke();
+ctx.save();ctx.rotate(rot*.4);for(let i=0;i<72;i++){ctx.rotate(Math.PI/36);ctx.fillStyle=i%6?'#2a1c06':'#fff0b8';ctx.fillRect(mr*.87,-.8,i%6?mr*.06:mr*.1,1.6)}ctx.restore();
+ctx.save();ctx.rotate(-rot*.3);ctx.fillStyle='#fff0b8';for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);ctx.beginPath();ctx.moveTo(mr*.78,0);ctx.lineTo(mr*.82,mr*.03);ctx.lineTo(mr*.86,0);ctx.lineTo(mr*.82,-mr*.03);ctx.fill()}ctx.restore();
+const gi=ctx.createRadialGradient(-mr*.2,-mr*.2,0,0,0,mr*.7);gi.addColorStop(0,'#3a2a0c');gi.addColorStop(1,'#120c03');ctx.fillStyle=gi;ctx.beginPath();ctx.arc(0,0,mr*.68,0,7);ctx.fill();ctx.strokeStyle='rgba(255,224,140,.8)';ctx.lineWidth=1;ctx.stroke();
+ctx.fillStyle='#f0cf74';ctx.textAlign='center';ctx.font=`600 ${mr*.1}px Cinzel,Georgia,serif`;const s='ЮНОНА · AI-KERNEL';for(let i=0;i<s.length;i++){ctx.save();ctx.rotate((i-(s.length-1)/2)*.15);ctx.fillText(s[i],0,-mr*.55);ctx.restore()}
+ctx.shadowColor='#ffcf5a';ctx.shadowBlur=14;ctx.font=`700 ${mr*.62}px Cinzel,Georgia,serif`;ctx.fillText('Ю',0,mr*.22);ctx.shadowBlur=0;
+ctx.strokeStyle='rgba(240,207,116,.6)';ctx.beginPath();ctx.arc(0,0,mr*.5,2.2,4);ctx.stroke();ctx.beginPath();ctx.arc(0,0,mr*.5,-.86,.94);ctx.stroke();ctx.restore();
+rip=rip.filter(r=>{r.r+=5;r.a-=.014;ctx.strokeStyle=`rgba(${col},${Math.max(r.a,0)})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(bx,by,r.r,0,7);ctx.stroke();return r.a>0});
+if(mi!==lastM){lastM=mi;lab.textContent='AI-KERNEL · '+m.n.toUpperCase()+' · нажмите на шар'}
+requestAnimationFrame(frame)}
+frame();return{resize};
+}
+
+function initHub(){
+let mode=0,offline=false,rev=0,upOn=[1,1,1],spark=Array.from({length:30},()=>rnd(280,340));
+/* ===== left widgets ===== */
+function drawHealth(){$('#health').innerHTML=Svc.health.map(([n,v],i)=>{let val=offline&&i==0?100:(i==2?v:(i==0?MODES[mode].load:v));return `<div class="row"><span>${n}</span><b class="mono">${val.toFixed(1)}%</b></div><div class="bar"><i style="width:${val}%"></i></div>`}).join('');$('#ld2').textContent=(offline?100:MODES[mode].load).toFixed(1)+'%'}
+$('#off').onclick=()=>{offline=!offline;$('#off').classList.toggle('o',offline);$('#offmsg').style.color=offline?'#ffb454':'var(--ok)';$('#offmsg').textContent=offline?'Нет связи на Куршской косе → 214 туристов бесшовно переведены на локальный кэш':'Связь стабильна · '+MODES[mode].load+'% Стабильно';drawHealth();log(offline?'Geo-RAG: Куршская коса — потеря LTE, переход на офлайн-кэш':'Geo-RAG: связь восстановлена, синхронизация очереди')};
+const mx=Math.max(...Svc.locs.map(l=>l[1]));
+$('#cols').innerHTML=Svc.locs.map((l,i)=>`<div data-i="${i}" style="height:${l[1]/mx*100}%"></div>`).join('');
+$('#clbl').innerHTML=Svc.locs.map(l=>`<span>${l[0].split(' ').pop()}</span>`).join('');
+document.querySelectorAll('#cols div').forEach(d=>d.onclick=()=>{document.querySelectorAll('#cols div').forEach(x=>x.classList.remove('s'));d.classList.add('s');const l=Svc.locs[d.dataset.i];$('#cinfo').innerHTML=`<b class="serif" style="color:var(--gold)">${l[0]}</b> · <span class="mono">${l[1]} запросов/час</span><br>${l[2]}`});
+$('#fun').innerHTML=Svc.funnel.map(f=>`<div class="row"><span>${f[0]}</span><b class="mono">${f[1]}% · ${f[2]}</b></div><div class="bar"><i style="width:${f[1]}%"></i></div>`).join('');
+/* ===== right widgets ===== */
+const stat=['Прослушан аудиогид %m мин','Задал вопрос про янтарь','Запросил маршрут','Заряд телефона %b%','Бронь экскурсии подтверждена'];
+let sess=[];
+function newS(){const m=Math.floor(rnd(2,9)),b=Math.floor(rnd(9,60));return{id:Math.floor(rnd(40000,52000)),ch:Math.random()>.35?'Telegram':'WhatsApp',pl:Svc.places[Math.floor(rnd(0,6))],st:stat[Math.floor(rnd(0,5))].replace('%m',m).replace('%b',b),b}}
+function drawS(){$('#ses').innerHTML=sess.map((s,i)=>`<div class="ses" data-i="${i}"><span class="mono">Турист #${s.id}</span> · ${s.ch}<br><span style="color:var(--mu)">приближается к ${s.pl} — ${s.st}</span></div>`).join('');document.querySelectorAll('.ses').forEach(e=>e.onclick=()=>{const s=sess[e.dataset.i],c=$('#sinfo');c.style.display='block';c.innerHTML=`<b class="serif" style="color:var(--gold)">Турист #${s.id}</b><br>Канал: ${s.ch} · Язык: RU<br>Контекст: ${s.pl}; ${s.st}<br>Заряд: ~${s.b}% · Сегмент: «Культурный маршрут»<br>Следующее действие AI: ${s.b<15?'вызов такси':'оффер на обед'}`})}
+for(let i=0;i<5;i++)sess.push(newS());drawS();
+function drawUps(){$('#ups').innerHTML=Svc.ups.map((u,i)=>`<div class="up"><div class="row"><b>${u[0]}</b><div class="sw ${upOn[i]?'o':''}" data-i="${i}"></div></div><small>${u[1]}</small><span class="mono" style="color:var(--ok)">${u[2]}</span> · <span class="mono">${upOn[i]?'+'+fmt(u[3])+' ₽/сут':'выключен'}</span></div>`).join('');document.querySelectorAll('.up .sw').forEach(s=>s.onclick=()=>{upOn[s.dataset.i]^=1;drawUps();calcRev()})}
+function calcRev(){const t=Svc.ups.reduce((a,u,i)=>a+upOn[i]*u[3],0)+rev;$('#rev').textContent=fmt(t)+' ₽'}
+$('#trig').onclick=()=>{const k=upOn.indexOf(1);if(k<0){log('Upsell: все триггеры выключены');return}const u=Svc.ups[k];rev+=Math.floor(rnd(1200,4800));calcRev();const d=document.createElement('div');d.className='push';d.innerHTML=`<b>Юнона</b> · сейчас<br>${['Экскурсия завершена! Забронировать столик в таверне у замка со скидкой 10%?','Заряд 14%. Вызвать комфорт-такси до Калининграда?','Знаете ли вы, как добывают янтарь? Ваш промокод AMBER10 в лавке.'][k]}`;$('#pushes').prepend(d);if($('#pushes').children.length>3)$('#pushes').lastChild.remove();log('Upsell: «'+u[0]+'» — тестовый push отправлен')};
+/* ===== log, radar, spark ===== */
+const L=[];function log(t){const d=new Date(),p=n=>String(n).padStart(2,'0');L.unshift(`[${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}] ${t.replace('{n}',Math.floor(rnd(40000,52000)))}`);if(L.length>8)L.pop();$('#log').innerHTML=L.map(x=>`<div>${x}</div>`).join('')}
+const hot=[[70,60,'Калининград'],[120,28,'Светлогорск'],[200,22,'Зеленоградск'],[290,34,'Куршская коса'],[330,100,'Рыбачий'],[60,115,'Шаакен'],[140,150,'Янтарный']];
+$('#radar').innerHTML=`<path d="M0 170 Q60 150 90 120 T150 60 T230 15 T330 55 T400 120" fill="none" stroke="rgba(212,175,55,.5)" stroke-width="1.5"/><g stroke="rgba(212,175,55,.12)">${[40,80,120,160].map(r=>`<circle cx="200" cy="100" r="${r}" fill="none"/>`).join('')}<path d="M0 100H400M200 0V190"/></g>`+hot.map(([x,y,n],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="#D4AF37"><animate attributeName="r" values="3;14;3" dur="${2+i*.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.1;1" dur="${2+i*.3}s" repeatCount="indefinite"/></circle><text x="${x+8}" y="${y+4}" fill="#8d8a7d" font-size="9">${n}</text>`).join('');
+function drawSpark(){const pts=spark.map((v,i)=>`${i*10.3},${95-(v-200)/4}`).join(' ');$('#spark').innerHTML=`<polyline points="${pts}" fill="none" stroke="#D4AF37" stroke-width="2"/><polygon points="0,100 ${pts} 300,100" fill="rgba(212,175,55,.15)"/>`}
+/* ===== ticker ===== */
+setInterval(()=>{const m=MODES[mode];const r=Math.round(m.rpm+rnd(-12,12));$('#rpm').textContent=r;$('#rpm2').textContent=r;spark.push(r);spark.shift();drawSpark();$('#ppl').textContent=fmt(1482+Math.round(rnd(-9,14))+mode*60);$('#gd').textContent=341+Math.round(rnd(-3,5))+mode*20;rev+=mode==2?Math.floor(rnd(200,900)):0;calcRev()},1500);
+setInterval(()=>{sess.pop();sess.unshift(newS());drawS();if(Math.random()>.5)log(Svc.logs[Math.floor(rnd(0,Svc.logs.length))])},2600);
+/* init */
+drawHealth();drawUps();calcRev();drawSpark();for(let i=0;i<5;i++)log(Svc.logs[i]);
+
+const bk=Array.from({length:30},(_,i)=>40+i*1.2+rnd(-6,6));
+function drawBk(){bk.push(bk[bk.length-1]+rnd(-5,6.5));bk.shift();const lo=Math.min(...bk),hi=Math.max(...bk);const p=bk.map((v,i)=>`${i*10.3},${90-(v-lo)/(hi-lo||1)*80}`).join(' ');$('#bk').innerHTML=`<polyline points="${p}" fill="none" stroke="#D4AF37" stroke-width="2"/><polygon points="0,100 ${p} 300,100" fill="rgba(212,175,55,.15)"/>`}
+drawBk();setInterval(drawBk,1500);
+return{getMode:()=>mode,nextMode(){mode=(mode+1)%3;drawHealth();if(!offline)$('#offmsg').textContent='Связь стабильна · '+MODES[mode].load+'% Стабильно';log('Kernel: режим → «'+MODES[mode].n+'»')}};
+}
+
+function initTourist(){
+/* ===== tourist ===== */
+const pl=[[60,100,'Калининград'],[150,55,'Шаакен'],[230,35,'Куршская коса'],[250,120,'Светлогорск']];
+function map(){$('#tmap').innerHTML=`<path d="M0 140 Q80 110 150 80 T270 20 T320 40" fill="none" stroke="rgba(212,175,55,.4)" stroke-width="1.5" stroke-dasharray="${$('#toff').classList.contains('o')?'4 3':'0'}"/>`+pl.map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="5" fill="#D4AF37"><animate attributeName="r" values="4;9;4" dur="2s" repeatCount="indefinite"/></circle><text x="${x+9}" y="${y+4}" fill="#E8E2D0" font-size="10">${n}</text>`).join('')}
+$('#toff').onclick=()=>{$('#toff').classList.toggle('o');const o=$('#toff').classList.contains('o');$('#tnet').textContent=o?'○ Офлайн · кэш Geo-RAG':'● Онлайн';$('#tnet').style.color=o?'#ffb454':'';map();add('a',o?'Связь потеряна. Продолжаю из локального кэша — аудиогид и карта доступны.':'Связь восстановлена.')};
+map();
+function add(c,t){const d=document.createElement('div');d.className='m '+c;$('#chat').append(d);$('#chat').scrollTop=1e9;if(c=='u'){d.textContent=t;return}let i=0;const iv=setInterval(()=>{d.textContent=t.slice(0,++i);$('#chat').scrollTop=1e9;if(i>=t.length)clearInterval(iv)},14);return t}
+async function ask(q){add('u',q);const a=await askGuide(q);add('a',a);window.lastA=a}
+$('#chips').innerHTML=Object.keys(Svc.answers).map(q=>`<button class="b">${q}</button>`).join('');
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
+$('#send').onclick=()=>{const v=$('#inp').value.trim();if(v){ask(v);$('#inp').value=''}};$('#inp').onkeydown=e=>{if(e.key=='Enter')$('#send').click()};
+$('#mic').onclick=()=>{if(window.lastA&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(window.lastA);u.lang='ru-RU';speechSynthesis.speak(u)}else add('a','Задайте вопрос — и я отвечу голосом.')};
+}
+
+initBackground($('#bg'));
+const hub=initHub();
+const kernel=initKernel($('#kc'),{MODES,getMode:hub.getMode,onTap:hub.nextMode});
+initTourist();
+const show=h=>{$('#hub').style.display=h?'':'none';$('#tour').style.display=h?'none':'flex';$('#t1').classList.toggle('a',h);$('#t2').classList.toggle('a',!h);if(h)kernel.resize()};
+$('#t1').onclick=()=>show(true);$('#t2').onclick=()=>show(false);
+
+</script>
+</body></html>
