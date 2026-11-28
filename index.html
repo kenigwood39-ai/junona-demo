@@ -55,13 +55,42 @@ main{max-width:1600px;margin:0 auto;grid-template-columns:minmax(280px,1fr) minm
 .sc{display:flex;flex-direction:column;gap:4px;padding:10px;font-size:11.5px}.sc .big{color:var(--gold);font-size:17px}
 .bottom{grid-template-columns:1.3fr 1fr .8fr}#log{height:190px}
 @media(max-width:1000px){main{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}#kwrap{height:440px}}
+
+.p{position:relative}.p:before,.p:after{content:"";position:absolute;width:12px;height:12px;pointer-events:none}
+.p:before{top:-1px;left:-1px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);border-radius:14px 0 0 0}.p:after{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);border-radius:0 0 14px 0}
+.p h3{text-transform:none;letter-spacing:.04em;font-size:14px}.p h3 .ic{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border:1px solid var(--gl);border-radius:6px;margin-right:8px;font-size:12px}
+.tr{float:right;font:600 11px 'JetBrains Mono',monospace;font-style:normal;color:var(--ok);background:rgba(111,208,140,.1);border-radius:8px;padding:2px 7px}
+#grain,#vig{position:fixed;inset:0;pointer-events:none}#vig{z-index:40;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.72))}
+#grain{z-index:41;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+#bg{overflow:hidden}#bg svg{display:block}
+.seg{position:relative;display:flex;gap:4px;padding:4px;border:1.5px solid var(--gold);border-radius:16px;background:rgba(8,8,10,.85);box-shadow:0 0 22px rgba(212,175,55,.25),inset 0 0 12px rgba(212,175,55,.1)}
+#segi{position:absolute;top:4px;bottom:4px;left:0;border-radius:12px;background:linear-gradient(180deg,#ffe08a,#e0a82e 55%,#b5791a);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 16px rgba(224,168,46,.5);transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .35s}
+.seg button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;background:none;border:1px solid transparent;border-radius:12px;color:var(--gold);padding:7px 16px 7px 40px;cursor:pointer;font:600 13px Inter,sans-serif;text-align:left;transition:color .3s}
+.seg button svg{position:absolute;left:14px;top:50%;margin-top:-9px}.seg button small{font:400 10px Inter,sans-serif;opacity:.75}.seg button.a{color:#1a1204}
+.seg button:not(.a){border-color:rgba(212,175,55,.7);animation:pg 2.2s infinite}
+.seg em{position:absolute;top:-9px;right:-4px;font:700 8px Inter,sans-serif;font-style:normal;letter-spacing:.08em;background:#e8624f;color:#fff;border-radius:8px;padding:2px 6px;box-shadow:0 0 10px #e8624f}.seg button.a em{display:none}
+@keyframes pg{50%{box-shadow:0 0 14px rgba(212,175,55,.6)}}
+.rt{fill:none;stroke:#ffd76a;stroke-width:1;stroke-dasharray:3 3;animation:dash 2s linear infinite;filter:drop-shadow(0 0 3px #ffb454)}.rt.off{stroke:#ffb454;opacity:.5}@keyframes dash{to{stroke-dashoffset:-12}}
+.dns{display:flex;justify-content:space-around;gap:8px;margin-bottom:10px}.dn{text-align:center;flex:1}.dn svg{width:100%;max-width:84px}.dn span{display:block;font-size:11px;color:var(--mu)}
+.cols{height:150px;gap:6px;align-items:stretch;background:repeating-linear-gradient(0deg,rgba(212,175,55,.1) 0 1px,transparent 1px 33%)}
+.cols .bc{background:none;opacity:1;border-radius:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}.cols .bc.s{box-shadow:none}
+.bc b{font-size:11px;color:var(--gold);margin-bottom:3px}.bc i{display:block;width:12px;border-radius:6px 6px 0 0;background:linear-gradient(0deg,rgba(212,175,55,.05),#D4AF37);box-shadow:0 -4px 14px rgba(212,175,55,.5),inset 0 2px 0 #fff3c4;opacity:.6;transition:.3s}
+.bc:hover i,.bc.s i{opacity:1;width:17px;box-shadow:0 -6px 22px rgba(255,200,80,.9),inset 0 2px 0 #fff}.bc span{font-size:10px;color:var(--mu);text-align:center;line-height:1.15;margin-top:4px;min-height:24px}
+.phone{width:360px}.ttl{text-align:center;font-size:34px;color:var(--gold);letter-spacing:.04em;text-shadow:0 0 18px rgba(212,175,55,.4);line-height:1.1}.ttl small{display:block;font:500 13px Inter,sans-serif;color:#e8d9a8;margin:4px 0 10px}
+.mdl{display:inline-grid;place-items:center;width:1em;height:1em;border-radius:50%;border:2px solid #f0cf74;background:radial-gradient(#a67c2e,#3a2a0c);font-size:.7em;vertical-align:middle}
+.mapbox{position:relative;border:1px solid var(--gold);border-radius:12px;overflow:hidden;box-shadow:0 0 25px rgba(212,175,55,.2)}#tmap{width:100%;display:block}
+.offb{position:absolute;right:6px;bottom:6px;left:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(10,10,10,.82);border:1px solid var(--gl);border-radius:10px;padding:5px 9px;font-size:10.5px}
+.voice{margin:10px 0;border:1px solid var(--gold);border-radius:12px;padding:10px;background:linear-gradient(180deg,rgba(212,175,55,.08),transparent)}
+.play{width:46px;height:46px;border-radius:50%;border:2px solid #f0cf74;background:radial-gradient(circle at 30% 30%,#d9b45a,#5c3f12);color:#1a1204;font-size:16px;cursor:pointer;flex:none}
+.ask{border:2px solid var(--gold);background:radial-gradient(#2a2a30,#0d0d10);color:var(--gold);border-radius:50%;width:54px;height:54px;font-size:20px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;padding:0}.ask small{font-size:8px;color:var(--tx)}
+#wave{flex:1;min-width:0;height:44px}.chat{height:140px}
 </style></head><body>
-<div id="bg"></div><div id="glow"></div>
+<div id="bg"></div><div id="glow"></div><div id="vig"></div><div id="grain"></div>
 
 <header class="p" style="margin:14px 18px;padding:12px 16px">
 <div><h1>ЮНОНА — Пульт управления</h1><small>AI-CONCIERGE & CRM MASTER HUB · КАЛИНИНГРАДСКАЯ ОБЛАСТЬ</small></div>
 <div class="stat"><div class="pill mono">СИСТЕМА: <b class="on">ОНЛАЙН</b></div><div class="pill">Людей на маршрутах: <b class="mono" id="ppl">1 482</b></div><div class="pill">Активных AI-гидов: <b class="mono" id="gd">341</b></div></div>
-<div class="tabs"><button class="tab a" id="t1">Пульт управления (B2B Hub)</button><button class="tab" id="t2">Глазами туриста (Telegram Mini App)</button></div>
+<div class="seg" id="seg"><i id="segi"></i><button id="t1" class="a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Пульт управления<small>B2B Hub</small></button><button id="t2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M12 8v6M9 11h6"/></svg>Глазами туриста<small>Telegram Mini App</small><em>● LIVE DEMO</em></button></div>
 </header>
 
 <main id="hub">
@@ -94,16 +123,47 @@ main{max-width:1600px;margin:0 auto;grid-template-columns:minmax(280px,1fr) minm
 </main>
 
 <section id="tour">
-<div class="phone"><div class="row mono" style="font-size:11px;color:var(--mu);padding:0 6px 6px"><span id="tnet">● Онлайн</span><span>Юнона Guide</span></div>
-<svg id="tmap" viewBox="0 0 320 150" style="width:100%;border-radius:12px;background:#12151a;border:1px solid var(--gl)"></svg>
-<div class="row" style="margin:8px 0"><span style="font-size:12px">Офлайн-режим (локальный кэш)</span><div class="sw" id="toff"></div></div>
-<div class="chat" id="chat"><div class="m a">Здравствуйте! Я Юнона, ваш AI-гид по Калининградской области. Спросите о рыцарях или янтаре.</div></div>
-<div class="chips" id="chips"></div>
-<div class="row"><input id="inp" placeholder="Напишите вопрос…" style="flex:1;background:#16191d;border:1px solid var(--gl);border-radius:10px;padding:9px;color:var(--tx);font:inherit"><button class="b" id="send">➤</button><button class="b" id="mic" title="Голос">🎙</button></div></div>
+<div class="phone"><div class="ttl serif">ЮН<span class="mdl">О</span>НА<small>AI-консьерж и аудиогид</small></div>
+<div class="mapbox"><svg id="tmap" viewBox="0 0 400 230"></svg><div class="offb"><span id="tnet">● Онлайн · карты и аудио загружены</span><span class="row" style="gap:8px">Офлайн-режим<div class="sw" id="toff"></div></span></div></div>
+<div class="voice"><div class="serif" style="text-align:center;color:var(--gold);font-size:12px;margin-bottom:6px">Voice AI RAG</div><div class="row" style="gap:10px"><button class="play" id="play">▶</button><canvas id="wave" width="200" height="44"></canvas><button class="ask" id="mic">🎙<small>Спросить AI</small></button></div></div>
+<div class="chat" id="chat"><div class="m a">Вы приближаетесь к замку Шаакен. Спросите меня о рыцарях ордена…</div></div>
+<div class="chips" id="chips"></div><div class="row" style="gap:6px"><input id="inp" placeholder="Напишите вопрос…" style="flex:1;background:#16191d;border:1px solid var(--gl);border-radius:10px;padding:9px;color:var(--tx);font:inherit"><button class="b" id="send">➤</button></div></div>
 <div class="p" style="max-width:340px"><h3>Сценарии демо</h3><p style="color:var(--mu);line-height:1.6">Нажмите на подсказку или введите вопрос. Включите «Офлайн-режим» — ответы продолжат идти из локального кэша Geo-RAG, как на Куршской косе без связи. Кнопка 🎙 озвучивает ответ голосом браузера.</p></div>
 </section>
 
-<script>const Svc={
+<script>const PL={'Калининград':[110,135],'Светлогорск':[66,84],'Зеленоградск':[107,80],'Янтарный':[41,101],'Шаакен':[140,90],'Рыбачий':[150,42],'Балтийск':[39,148]};
+function mapSVG(k,heat,off){
+const L='M46 86L66 83L88 84L107 80L118 86L135 92L160 84L190 60L218 52L260 56L330 64L398 92L398 150L370 205L300 215L210 220L120 215L70 212L8 206L14 190L25 172L36 152L38 125L40 102Z',LG='M40 150L55 145L80 148L95 160L88 185L60 200L30 203L14 203L20 185L30 168Z',CL='M111 81L122 67L136 56L151 44L163 29L173 17L180 12L230 24L240 45L218 52L190 60L160 84L135 92L118 86Z',S1='M107 80L118 66L132 54L148 42L160 28L170 16',S2='M36 152L25 172L14 190L6 203';
+const rt=['M110 135L107 80','M110 135L100 105L66 84','M110 135L140 90','M110 135L70 120L41 101','M107 80L148 42'].map(d=>`<path class="rt${off?' off':''}" d="${d}"/>`).join('');
+const pins=Object.entries(PL).map(([n,[x,y]],i)=>`${heat?`<circle cx="${x}" cy="${y}" fill="rgba(255,170,50,.4)"><animate attributeName="r" values="3;${14+i*2};3" dur="${2+i*.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="${2+i*.3}s" repeatCount="indefinite"/></circle>`:`<circle cx="${x}" cy="${y}" fill="none" stroke="#ffd76a"><animate attributeName="r" values="3;9;3" dur="${2+i*.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="${2+i*.3}s" repeatCount="indefinite"/></circle>`}<circle cx="${x}" cy="${y}" r="2.8" fill="#ffe9a8" stroke="#8a6a1a"/>${n=='Шаакен'||n=='Калининград'?`<path transform="translate(${x} ${y-8})" d="M-4 3V-3H-2.5V-1.5H-1V-3H1V-1.5H2.5V-3H4V3Z" fill="#ffe9a8" stroke="#6e5420" stroke-width=".5"/>`:''}<text x="${x+6}" y="${y+3}" font-size="8.5" fill="#f4ead0" stroke="#050505" stroke-width="2.5" paint-order="stroke">${n}</text>`).join('');
+return `<defs><radialGradient id="sg${k}" cx=".4" cy=".35" r=".9"><stop offset="0" stop-color="#143247"/><stop offset="1" stop-color="#050b12"/></radialGradient><linearGradient id="lg${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a2a"/><stop offset="1" stop-color="#3a2c12"/></linearGradient><filter id="gl${k}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="tx${k}"><feTurbulence baseFrequency=".05 .09" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .9 0 0 0 0 .75 0 0 0 0 .4 0 0 0 .9 -.3"/></filter><clipPath id="cp${k}"><path d="${L}"/></clipPath></defs>
+<rect width="400" height="230" fill="url(#sg${k})"/><path d="${Array.from({length:10},(_,i)=>`M${i*40} 0V230M0 ${i*25}H400`).join('')}" stroke="rgba(120,170,210,.08)" fill="none"/>
+<path d="${L}" fill="none" stroke="#2c5f80" stroke-opacity=".12" stroke-width="34"/><path d="${L}" fill="none" stroke="#2c5f80" stroke-opacity=".14" stroke-width="18"/>
+<path d="M176 14L400 0V92L330 64L260 56L240 45L230 24Z" fill="#17140d"/><path d="M8 206L70 212L120 215L210 220L300 215L370 205L398 150V230H0Z" fill="#17140d"/>
+<path d="${L}" fill="url(#lg${k})" stroke="#D4AF37" stroke-width="1.3" filter="url(#gl${k})"/><rect width="400" height="230" clip-path="url(#cp${k})" filter="url(#tx${k})" opacity=".35" style="mix-blend-mode:overlay"/>
+<path d="${LG}" fill="#0a1a28" stroke="#D4AF37" stroke-opacity=".6" stroke-width=".8"/><path d="${CL}" fill="#0a1a28" stroke="#D4AF37" stroke-opacity=".6" stroke-width=".8"/>
+<path d="${S1}" stroke="#D4AF37" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#gl${k})"/><path d="${S1}" stroke="#6e5420" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="${S2}" stroke="#D4AF37" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#gl${k})"/><path d="${S2}" stroke="#6e5420" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+<path d="M88 148L100 140L110 135L140 130L180 125L230 114" stroke="#4aa3d4" stroke-width="1.1" fill="none"/>${rt}
+<g font-family="Cinzel,Georgia,serif" font-style="italic" fill="#7fa6c9" opacity=".85" font-size="7.5"><text x="52" y="50">Балтийское море</text><text x="176" y="42" transform="rotate(-30 176 42)" font-size="6.5">Куршский залив</text><text x="38" y="186" transform="rotate(-50 38 186)" font-size="6">Калининградский залив</text></g>
+<g font-family="Cinzel,Georgia,serif" fill="#D4AF37" opacity=".55" font-size="7"><text x="58" y="118">Самбийский п-ов</text><text x="108" y="56" transform="rotate(-48 108 56)" font-size="6">Куршская коса</text><text x="0" y="168" transform="rotate(-62 6 168)" font-size="5.5">Балтийская коса</text><text x="240" y="160" font-size="11" opacity=".5">Калининградская область</text><text x="320" y="30" fill="#8d8a7d">Литва</text><text x="180" y="226" fill="#8d8a7d">Польша</text></g>
+${pins}
+<g transform="translate(30 32)"><circle r="14" fill="rgba(5,10,16,.6)" stroke="#D4AF37" stroke-opacity=".6"/><path d="M0-13L3 0L0 13L-3 0Z" fill="#D4AF37" opacity=".85"/><path d="M-13 0L0 3L13 0L0-3Z" fill="#D4AF37" opacity=".4"/><text y="-17" text-anchor="middle" font-size="7" fill="#ffe9a8">N</text></g>
+<g stroke="#D4AF37" stroke-opacity=".6" font-size="6" fill="#ffe9a8">${[[48,'20°E'],[169,'21°E'],[290,'22°E']].map(([x,l])=>`<path d="M${x} 224V230"/><text x="${x+2}" y="222">${l}</text>`).join('')}${[[74,'55°N'],[179,'54.5°N']].map(([y,l])=>`<path d="M0 ${y}H6"/><text x="8" y="${y+2}">${l}</text>`).join('')}</g>
+<rect x=".5" y=".5" width="399" height="229" fill="none" stroke="#D4AF37" stroke-opacity=".5"/>`}
+function bg2(el){
+const A=(n,w,g,sp,b,o)=>Array.from({length:n},(_,i)=>{const x0=o+i*(w+g),x1=x0+w,xm=x0+w/2;return `<path d="M${x0} ${b}V${sp}A${w} ${w} 0 0 1 ${xm} ${sp-w*.866}A${w} ${w} 0 0 1 ${x1} ${sp}V${b}Z"/>`}).join('');
+const win=Array.from({length:5},(_,i)=>{const x0=-60+i*360,w=160,c=x0+w/2;return `<path d="M${x0} 700V400A${w} ${w} 0 0 1 ${c} ${400-w*.866}A${w} ${w} 0 0 1 ${x0+w} 400V700Z" fill="url(#sw${i%3})" opacity=".45"/><path d="M${c} ${400-w*.866}V700M${x0} 520H${x0+w}M${x0} 620H${x0+w}" stroke="#0a0806" stroke-width="3"/>`}).join('');
+const sv=(st,inner,x)=>`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="${st}">${inner}</svg>`;
+const far=`<defs>${['#ffb454 #8a1f1a','#5aa0d0 #1c2a6a','#ffd76a #5a3a12'].map((c,i)=>{const[a,b]=c.split(' ');return `<linearGradient id="sw${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`}).join('')}<pattern id="br" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 0H60M0 15H60M0 30H60M30 0V15M0 15V30M60 15V30" stroke="rgba(212,175,55,.07)" fill="none"/></pattern><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".3"/><stop offset="1" stop-color="#d4af37" stop-opacity=".03"/></linearGradient></defs><rect width="1600" height="900" fill="#0c0907"/><rect width="1600" height="900" fill="url(#br)"/><g fill="rgba(30,16,10,.6)" stroke="url(#gf)" stroke-width="2">${A(5,300,60,430,900,-130)}</g>${win}<g transform="translate(800 110)" fill="none" stroke="rgba(212,175,55,.25)" stroke-width="2"><circle r="90"/><circle r="55"/><circle r="18"/>${Array.from({length:12},(_,i)=>`<path d="M0 0L${Math.cos(i*.5236)*90} ${Math.sin(i*.5236)*90}"/>`).join('')}</g>`;
+const mid=`<g stroke="rgba(212,175,55,.18)" stroke-width="2" fill="none">${Array.from({length:6},(_,i)=>{const x=200+i*360;return `<path d="M${x} 380Q${x+90} 200 ${x+180} 40M${x} 380Q${x-90} 200 ${x-180} 40"/>`}).join('')}</g><g fill="rgba(8,6,5,.8)" stroke="rgba(212,175,55,.2)">${Array.from({length:6},(_,i)=>{const x=177+i*360;return `<rect x="${x}" y="380" width="46" height="520"/><path d="M${x-8} 360h62l-8 24h-46z"/>`}).join('')}</g>`;
+const near=`<g fill="#050403" stroke="rgba(212,175,55,.25)"><rect x="-20" y="0" width="90" height="900"/><rect x="1530" y="0" width="90" height="900"/></g><path d="M70 300Q200 200 330 0H70Z M1530 300Q1400 200 1270 0H1530Z" fill="#050403"/>`;
+const st=b=>`position:absolute;inset:-6%;width:112%;height:112%;will-change:transform;filter:blur(${b}px)`;
+el.innerHTML=sv(st(3),far)+sv(st(1.2),mid)+sv(st(0),near);
+const [f,m,n]=el.querySelectorAll('svg');let px=0,py=0,tx=0,ty=0,t=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+(function loop(){t+=.01;px+=(tx+Math.sin(t)*.05-px)*.05;py+=(ty+Math.cos(t*.8)*.04-py)*.05;[[f,12],[m,28],[n,60]].forEach(([e,k])=>e.style.transform=`translate3d(${-px*k}px,${-py*k*.5}px,0)`);requestAnimationFrame(loop)})();
+}
+const Svc={
 locs:[["Замок Шаакен",412,"Тевтонский орден: основан в 1264 г. Пик вопросов 11:00–13:00. Конверсия в «Обед у замка» 18%."],["Куршская коса",538,"Дюны Эфа, танцующий лес. 62% запросов — из зон без LTE, обслуживаются из кэша."],["Кафедральный собор",367,"Могила Канта, орган. Частые вопросы о концертах и билетах."],["Янтарный",241,"Янтарный комбинат. Вопросы о добыче дают лид на промокод в партнёрскую лавку."],["Светлогорск",296,"Променад, курхаус. Пик вечером, интерес к ужинам и трансферу."]],
 health:[["Карты (офлайн-тайлы)",98.4],["Аудиопакеты гидов",97.1],["Векторный индекс RAG",99.2],["Кэш Балтийская коса",100]],
 funnel:[["Новые диалоги",100,"12 840"],["Бронирования экскурсий",89,"11 428"],["Повторные покупки",34,"4 365"]],
@@ -127,7 +187,7 @@ const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a);
 const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 
 // Готический фон: арки и колонны в тени с параллаксом
-function initBackground(el){
+function initBackground(el){return bg2(el);
 const A=(n,w,g,sp,b,o)=>Array.from({length:n},(_,i)=>{const x0=o+i*(w+g),x1=x0+w,xm=x0+w/2;return`<path d="M${x0} ${b}V${sp}A${w} ${w} 0 0 1 ${xm} ${sp-w*.866}A${w} ${w} 0 0 1 ${x1} ${sp}V${b}Z"/>`}).join('');
 const C=Array.from({length:6},(_,i)=>`<rect x="${177+i*360}" y="0" width="46" height="900"/>`).join('');
 el.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:-5%;width:110%;height:110%"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".28"/><stop offset="1" stop-color="#d4af37" stop-opacity=".03"/></linearGradient><radialGradient id="vg"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs><g id="bf" fill="rgba(16,15,12,.55)" stroke="url(#gf)" stroke-width="2">${A(5,300,60,430,900,-130)}<g stroke-width="1" fill="rgba(0,0,0,.35)">${A(5,230,130,430,900,-95)}</g></g><g id="bn" fill="rgba(5,6,8,.65)" stroke="rgba(212,175,55,.14)">${C}</g><rect width="1600" height="900" fill="url(#vg)"/></svg>`;
@@ -161,11 +221,13 @@ const sd=['#3b372d','#17150f'];
 slab(cx,py+R*.3,R*1.55,R*.3,R*.25,'#2c2920',sd);slab(cx,py+R*.05,R*1.2,R*.23,R*.3,'#3a3629',sd);slab(cx,topY,R*.9,R*.17,R*.2,'#4a4535',sd);
 ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx-R*.9,py+R*.45);ctx.lineTo(cx-R*.8,py+R*.55);ctx.lineTo(cx-R*.86,py+R*.62);ctx.moveTo(cx+R*.7,py+R*.5);ctx.lineTo(cx+R*.78,py+R*.6);ctx.stroke();
 ctx.fillStyle='rgba(212,175,55,.5)';for(let i=-4;i<=4;i++){const ey=py+R*.35+R*.23*Math.sqrt(1-(i*.24/1.2)**2)-R*.1;ctx.fillRect(cx+i*R*.24-1,ey,2,R*.07)}
+ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;for(let i=-6;i<=6;i++){const fx=cx+i*R*.2;ctx.beginPath();ctx.moveTo(fx,py+R*.2);ctx.lineTo(fx,py+R*.4);ctx.stroke()}for(let j=0;j<90;j++){ctx.fillStyle=`rgba(255,235,180,${.04+(j%5)*.012})`;ctx.fillRect(cx+((j*73%100)/100-.5)*R*2.6,py+R*.02+((j*37%100)/100)*R*.55,1.2,1.2)}
 /* свет снизу вверх */
 ctx.globalCompositeOperation='lighter';
 const gp=ctx.createRadialGradient(cx,topY,0,cx,topY,R*.9);gp.addColorStop(0,`rgba(${col},.7)`);gp.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gp;ctx.beginPath();ctx.ellipse(cx,topY,R*.9,R*.17,0,0,7);ctx.fill();
 const gb=ctx.createLinearGradient(0,topY,0,by);gb.addColorStop(0,`rgba(${col},${.42+Math.sin(t*3)*.06})`);gb.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gb;ctx.beginPath();ctx.moveTo(cx-R*.8,topY);ctx.lineTo(cx+R*.8,topY);ctx.lineTo(cx+R*.4,by+R*.2);ctx.lineTo(cx-R*.4,by+R*.2);ctx.fill();
-if(Math.random()<.5)motes.push({x:cx+rnd(-R*.7,R*.7),y:topY,v:rnd(.4,1.3),p:rnd(0,6)});
+for(let i=-5;i<=5;i++){const sw=Math.sin(t*.8+i)*.15+.85,gx=cx+i*R*.5,gr=ctx.createLinearGradient(0,topY,0,0);gr.addColorStop(0,`rgba(${col},${.10*sw})`);gr.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(cx+i*R*.08-4,topY);ctx.lineTo(cx+i*R*.08+4,topY);ctx.lineTo(gx+R*.12,0);ctx.lineTo(gx-R*.12,0);ctx.fill()}
+if(Math.random()<.9)motes.push({x:cx+rnd(-R*.7,R*.7),y:topY,v:rnd(.4,1.3),p:rnd(0,6)});
 motes=motes.filter(o=>{o.y-=o.v*spdS;const a=Math.max(0,(o.y-by)/(topY-by));ctx.fillStyle=`rgba(255,225,140,${a*.8})`;ctx.fillRect(o.x+Math.sin(o.p+t*2)*6,o.y,1.8,1.8);return o.y>by});
 ctx.globalCompositeOperation='source-over';
 /* потоки данных с боковых панелей */
@@ -198,7 +260,7 @@ frame();return{resize};
 function initHub(){
 let mode=0,offline=false,rev=0,upOn=[1,1,1],spark=Array.from({length:30},()=>rnd(280,340));
 /* ===== left widgets ===== */
-function drawHealth(){$('#health').innerHTML=Svc.health.map(([n,v],i)=>{let val=offline&&i==0?100:(i==2?v:(i==0?MODES[mode].load:v));return `<div class="row"><span>${n}</span><b class="mono">${val.toFixed(1)}%</b></div><div class="bar"><i style="width:${val}%"></i></div>`}).join('');$('#ld2').textContent=(offline?100:MODES[mode].load).toFixed(1)+'%'}
+function drawHealth(){const ring=(n,v)=>{const c=2*Math.PI*26,d=c*v/100;return `<div class="dn"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(212,175,55,.12)" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="url(#dg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${d} ${c}" transform="rotate(-90 32 32)" style="filter:drop-shadow(0 0 4px #D4AF37)"/><text x="32" y="36" text-anchor="middle" fill="#E8E2D0" font-size="12" font-family="JetBrains Mono">${v.toFixed(1)}</text></svg><span>${n}</span></div>`};const nm=['Карты','Аудиопакеты','Индекс RAG'];$('#health').innerHTML='<svg width="0" height="0"><defs><linearGradient id="dg"><stop offset="0" stop-color="#8a6d1a"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient></defs></svg><div class="dns">'+Svc.health.slice(0,3).map(([n,v],i)=>ring(nm[i],offline&&i==0?100:(i==0?MODES[mode].load:v))).join('')+'</div>';$('#ld2').textContent=(offline?100:MODES[mode].load).toFixed(1)+'%'}
 $('#off').onclick=()=>{offline=!offline;$('#off').classList.toggle('o',offline);$('#offmsg').style.color=offline?'#ffb454':'var(--ok)';$('#offmsg').textContent=offline?'Нет связи на Куршской косе → 214 туристов бесшовно переведены на локальный кэш':'Связь стабильна · '+MODES[mode].load+'% Стабильно';drawHealth();log(offline?'Geo-RAG: Куршская коса — потеря LTE, переход на офлайн-кэш':'Geo-RAG: связь восстановлена, синхронизация очереди')};
 const mx=Math.max(...Svc.locs.map(l=>l[1]));
 $('#cols').innerHTML=Svc.locs.map((l,i)=>`<div data-i="${i}" style="height:${l[1]/mx*100}%"></div>`).join('');
@@ -218,7 +280,7 @@ $('#trig').onclick=()=>{const k=upOn.indexOf(1);if(k<0){log('Upsell: все тр
 const L=[];function log(t){const d=new Date(),p=n=>String(n).padStart(2,'0');L.unshift(`[${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}] ${t.replace('{n}',Math.floor(rnd(40000,52000)))}`);if(L.length>8)L.pop();$('#log').innerHTML=L.map(x=>`<div>${x}</div>`).join('')}
 const hot=[[70,60,'Калининград'],[120,28,'Светлогорск'],[200,22,'Зеленоградск'],[290,34,'Куршская коса'],[330,100,'Рыбачий'],[60,115,'Шаакен'],[140,150,'Янтарный']];
 $('#radar').innerHTML=`<path d="M0 170 Q60 150 90 120 T150 60 T230 15 T330 55 T400 120" fill="none" stroke="rgba(212,175,55,.5)" stroke-width="1.5"/><g stroke="rgba(212,175,55,.12)">${[40,80,120,160].map(r=>`<circle cx="200" cy="100" r="${r}" fill="none"/>`).join('')}<path d="M0 100H400M200 0V190"/></g>`+hot.map(([x,y,n],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="#D4AF37"><animate attributeName="r" values="3;14;3" dur="${2+i*.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.1;1" dur="${2+i*.3}s" repeatCount="indefinite"/></circle><text x="${x+8}" y="${y+4}" fill="#8d8a7d" font-size="9">${n}</text>`).join('');
-function drawSpark(){const pts=spark.map((v,i)=>`${i*10.3},${95-(v-200)/4}`).join(' ');$('#spark').innerHTML=`<polyline points="${pts}" fill="none" stroke="#D4AF37" stroke-width="2"/><polygon points="0,100 ${pts} 300,100" fill="rgba(212,175,55,.15)"/>`}
+function drawSpark(){const P=a=>a.map((v,i)=>`${i*10.3},${95-(v-200)/4}`).join(' ');const a=P(spark),b=P(spark.map(v=>v*.62+60));$('#spark').innerHTML=`<defs><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4AF37" stop-opacity=".45"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient></defs>${[20,45,70,95].map(y=>`<line x1="0" x2="300" y1="${y}" y2="${y}" stroke="rgba(212,175,55,.1)"/>`).join('')}<polygon points="0,100 ${b} 300,100" fill="rgba(120,160,200,.12)"/><polyline points="${b}" fill="none" stroke="#7fa6c9" stroke-width="1.5" opacity=".8"/><polygon points="0,100 ${a} 300,100" fill="url(#sf)"/><polyline points="${a}" fill="none" stroke="#D4AF37" stroke-width="2" style="filter:drop-shadow(0 0 4px #D4AF37)"/>`}
 /* ===== ticker ===== */
 setInterval(()=>{const m=MODES[mode];const r=Math.round(m.rpm+rnd(-12,12));$('#rpm').textContent=r;$('#rpm2').textContent=r;spark.push(r);spark.shift();drawSpark();$('#ppl').textContent=fmt(1482+Math.round(rnd(-9,14))+mode*60);$('#gd').textContent=341+Math.round(rnd(-3,5))+mode*20;rev+=mode==2?Math.floor(rnd(200,900)):0;calcRev()},1500);
 setInterval(()=>{sess.pop();sess.unshift(newS());drawS();if(Math.random()>.5)log(Svc.logs[Math.floor(rnd(0,Svc.logs.length))])},2600);
@@ -234,8 +296,8 @@ return{getMode:()=>mode,nextMode(){mode=(mode+1)%3;drawHealth();if(!offline)$('#
 function initTourist(){
 /* ===== tourist ===== */
 const pl=[[60,100,'Калининград'],[150,55,'Шаакен'],[230,35,'Куршская коса'],[250,120,'Светлогорск']];
-function map(){$('#tmap').innerHTML=`<path d="M0 140 Q80 110 150 80 T270 20 T320 40" fill="none" stroke="rgba(212,175,55,.4)" stroke-width="1.5" stroke-dasharray="${$('#toff').classList.contains('o')?'4 3':'0'}"/>`+pl.map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="5" fill="#D4AF37"><animate attributeName="r" values="4;9;4" dur="2s" repeatCount="indefinite"/></circle><text x="${x+9}" y="${y+4}" fill="#E8E2D0" font-size="10">${n}</text>`).join('')}
-$('#toff').onclick=()=>{$('#toff').classList.toggle('o');const o=$('#toff').classList.contains('o');$('#tnet').textContent=o?'○ Офлайн · кэш Geo-RAG':'● Онлайн';$('#tnet').style.color=o?'#ffb454':'';map();add('a',o?'Связь потеряна. Продолжаю из локального кэша — аудиогид и карта доступны.':'Связь восстановлена.')};
+function map(){$('#tmap').innerHTML=mapSVG('t',false,$('#toff').classList.contains('o'))}
+$('#toff').onclick=()=>{$('#toff').classList.toggle('o');const o=$('#toff').classList.contains('o');$('#tnet').textContent=o?'🔒 Офлайн-режим: карты и аудио загружены':'● Онлайн';$('#tnet').style.color=o?'#ffb454':'';map();add('a',o?'Связь потеряна. Продолжаю из локального кэша — аудиогид и карта доступны.':'Связь восстановлена.')};
 map();
 function add(c,t){const d=document.createElement('div');d.className='m '+c;$('#chat').append(d);$('#chat').scrollTop=1e9;if(c=='u'){d.textContent=t;return}let i=0;const iv=setInterval(()=>{d.textContent=t.slice(0,++i);$('#chat').scrollTop=1e9;if(i>=t.length)clearInterval(iv)},14);return t}
 async function ask(q){add('u',q);const a=await askGuide(q);add('a',a);window.lastA=a}
@@ -252,5 +314,16 @@ initTourist();
 const show=h=>{$('#hub').style.display=h?'':'none';$('#tour').style.display=h?'none':'flex';$('#t1').classList.toggle('a',h);$('#t2').classList.toggle('a',!h);if(h)kernel.resize()};
 $('#t1').onclick=()=>show(true);$('#t2').onclick=()=>show(false);
 
+
+/* ===== v3 ===== */
+const segi=$('#segi'),mv=()=>{const b=document.querySelector('#seg .a');segi.style.width=b.offsetWidth+'px';segi.style.transform=`translateX(${b.offsetLeft}px)`};
+['#t1','#t2'].forEach(q=>$(q).addEventListener('click',()=>setTimeout(mv,0)));addEventListener('resize',mv);document.fonts&&document.fonts.ready.then(mv);mv();
+$('#radar').setAttribute('viewBox','0 0 400 230');$('#radar').innerHTML=mapSVG('r',true);
+(()=>{const c=$('#cols'),mxv=Math.max(...Svc.locs.map(l=>l[1]));c.innerHTML=Svc.locs.map((l,i)=>`<div class="bc" data-i="${i}"><b class="mono">${l[1]}</b><i style="height:${Math.round(l[1]/mxv*100)}px"></i><span>${l[0]}</span></div>`).join('');$('#clbl').innerHTML='';c.querySelectorAll('.bc').forEach(d=>d.onclick=()=>{c.querySelectorAll('.bc').forEach(x=>x.classList.remove('s'));d.classList.add('s');const l=Svc.locs[d.dataset.i];$('#cinfo').innerHTML=`<b class="serif" style="color:var(--gold)">${l[0]}</b> · <span class="mono">${l[1]} запросов/час</span><br>${l[2]}`})})();
+document.querySelectorAll('.p h3').forEach(h=>{const t=h.textContent,ic=[['Geo-RAG','◈'],['Запросы к','▥'],['Воронка','⏷'],['Бронирования','↗'],['Живой','◔'],['Triggered','⚡'],['Тепловая','⌖'],['Оперативный','▤'],['Нагрузка','∿']].find(([k])=>t.startsWith(k)),tr={'Бронирования':'+14.2% ↑','Запросы к':'+8.6% ↑','Воронка':'+5.1% ↑','Нагрузка':'+3.4% ↑'},tk=Object.keys(tr).find(k=>t.startsWith(k));h.insertAdjacentHTML('afterbegin',`<span class="ic">${ic?ic[1]:'◇'}</span>`);if(tk)h.insertAdjacentHTML('beforeend',`<em class="tr">${tr[tk]}</em>`)});
+const wv=$('#wave'),wx=wv.getContext('2d');let playT=0;
+const talk=x=>{playT=240;if(window.speechSynthesis&&x){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='ru-RU';speechSynthesis.speak(u)}};
+$('#play').onclick=()=>talk('Вы приближаетесь к замку Шаакен. Спросите меня о рыцарях ордена.');$('#mic').addEventListener('click',()=>{playT=200});
+(function w(){wx.clearRect(0,0,200,44);for(let i=0;i<40;i++){const a=(playT>0?1:.15)*(Math.sin(i*.6+performance.now()/120)*.5+.5)*(Math.sin(i*.25)*.5+.8);wx.fillStyle='#D4AF37';const h=4+a*30;wx.fillRect(i*5,22-h/2,3,h)}if(playT>0)playT--;requestAnimationFrame(w)})();
 </script>
 </body></html>
